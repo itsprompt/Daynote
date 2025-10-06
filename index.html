@@ -3,17 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CreateDiary</title>
+  <title>Emoji Diary</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <h1>CreateDiary</h1>
+  <h1>Emoji Diary</h1>
 
   <div class="diary-form">
-    <input type="text" id="title" placeholder="Entry Title" /><br><br>
+    <label for="title">Entry Title:</label>
+    <input type="text" id="title" placeholder="Your title here" /><br><br>
+
+    <label for="content">Diary Content:</label>
     <textarea id="content" placeholder="Write your diary here..." rows="5" cols="50"></textarea><br><br>
 
+    <label for="images">Add Images:</label>
     <input type="file" id="images" multiple accept="image/*"><br><br>
 
     <div class="emoji-selector">
@@ -28,11 +32,13 @@
     </div><br>
 
     <button onclick="addEntry()">Add Entry</button>
+    <button onclick="clearEntries()" class="danger">Clear All Entries</button>
   </div>
 
   <h2>Your Entries:</h2>
   <div id="entries"></div>
 
   <script src="index.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </body>
 </html>

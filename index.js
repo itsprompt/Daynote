@@ -13,7 +13,6 @@ function addEntry() {
   const content = document.getElementById('content').value;
   const selectedEmojis = Array.from(document.querySelectorAll('.emoji-selector .selected'))
                               .map(e => e.textContent);
-
   const imageFiles = document.getElementById('images').files;
 
   if (!title || !content) {
@@ -21,9 +20,8 @@ function addEntry() {
     return;
   }
 
-  // Convert images to Base64
   const imagePromises = Array.from(imageFiles).map(file => {
-    return new Promise((resolve) => {
+    return new Promise(resolve => {
       const reader = new FileReader();
       reader.onload = () => resolve(reader.result);
       reader.readAsDataURL(file);
@@ -39,15 +37,13 @@ function addEntry() {
       date: new Date().toLocaleString()
     };
 
-    // Save to localStorage
     const savedEntries = JSON.parse(localStorage.getItem('diaryEntries')) || [];
     savedEntries.unshift(entry);
     localStorage.setItem('diaryEntries', JSON.stringify(savedEntries));
 
-    // Display on page
     displayEntry(entry, true);
 
-    // Clear inputs
+    // Clear form
     document.getElementById('title').value = '';
     document.getElementById('content').value = '';
     document.getElementById('images').value = '';
@@ -63,9 +59,11 @@ function displayEntry(entry, prepend = false) {
   const contentDiv = document.createElement('div');
   contentDiv.className = 'entry-content';
   contentDiv.innerHTML = `
-    <strong>${entry.title}</strong> <em style="font-size:0.9rem;color:#666">(${entry.date})</em><br>
+    <strong>${entry.title}</strong> 
+    <em style="font-size:0.9rem;color:#666">(${entry.date})</em><br>
     ${entry.content}<br>
-    <em>${entry.emojis.join(' ')}</em>
+    <em>${entry.emojis.join(' ')}</em><br><br>
+    <button onclick="snapshotEntry(this)">Entry Snapshot</button>
   `;
 
   // Entry images
@@ -81,9 +79,25 @@ function displayEntry(entry, prepend = false) {
   if (entry.images.length > 0) entryDiv.appendChild(imagesDiv);
 
   const container = document.getElementById('entries');
-  if (prepend) {
-    container.prepend(entryDiv);
-  } else {
-    container.appendChild(entryDiv);
+  if (prepend) container.prepend(entryDiv);
+  else container.appendChild(entryDiv);
+}
+
+// Clear all entries
+function clearEntries() {
+  if (confirm('Are you sure you want to clear all diary entries?')) {
+    localStorage.removeItem('diaryEntries');
+    document.getElementById('entries').innerHTML = '';
   }
+}
+
+// Snapshot single entry as image
+function snapshotEntry(btn) {
+  const entryDiv = btn.closest('.diary-entry');
+  html2canvas(entryDiv).then(canvas => {
+    const link = document.createElement('a');
+    link.download = 'diary-entry.png';
+    link.href = canvas.toDataURL();
+    link.click();
+  });
 }

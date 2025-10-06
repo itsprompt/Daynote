@@ -1,70 +1,187 @@
+/* 🌤️ Base styling */
 body {
-  font-family: Arial, sans-serif;
-  background: #f9f9f9;
+  font-family: "Poppins", Arial, sans-serif;
+  background: #f3f4f6;
+  margin: 0;
   padding: 20px;
+  color: #333;
 }
 
-h1 { text-align: center; }
-
-.diary-form {
-  background: #fff;
-  padding: 15px;
-  border-radius: 10px;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+/* 🧭 Centered heading */
+h1 {
+  text-align: center;
+  color: #2c3e50;
   margin-bottom: 20px;
 }
 
+/* ✏️ Form area */
+.diary-form {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  max-width: 700px;
+  margin: 0 auto 25px;
+  transition: all 0.2s ease;
+}
+
+.diary-form:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+
+.diary-form input[type="text"],
+.diary-form textarea {
+  width: 100%;
+  font-family: inherit;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 1rem;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.diary-form input[type="text"]:focus,
+.diary-form textarea:focus {
+  border-color: #5b8def;
+}
+
+.diary-form button {
+  background-color: #5b8def;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.diary-form button:hover {
+  background-color: #467ce0;
+}
+
+/* 😄 Emoji Selector */
+.emoji-selector {
+  text-align: center;
+  padding: 10px 0;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+}
+
+.emoji-selector span {
+  font-size: 1.6rem;
+  cursor: pointer;
+  margin: 5px;
+  transition: transform 0.2s, background 0.2s;
+  padding: 4px 6px;
+  border-radius: 8px;
+}
+
+.emoji-selector span:hover {
+  transition: background 500ms;
+  background: #f0f0f0;
+}
+
+.selected {
+  background: #5b8def;
+  color: white;
+  transform: scale(1.1);
+}
+
+/* 🗓️ Entries list */
+h2 {
+  text-align: center;
+  color: #2c3e50;
+  margin-top: 40px;
+}
+
+#entries {
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+/* 📖 Diary entry layout */
 .diary-entry {
   display: flex;
   align-items: flex-start;
-  background: #fff;
-  padding: 15px;
-  margin: 10px 0;
-  border-radius: 10px;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  justify-content: space-between;
+  background: #ffffff;
+  padding: 16px 20px;
+  margin: 12px 0;
+  border-radius: 12px;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+.diary-entry:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* ✍️ Entry text */
 .entry-content {
   flex: 1;
 }
 
+.entry-content strong {
+  font-size: 1.2rem;
+  color: #2c3e50;
+}
+
+.entry-content em {
+  color: #777;
+}
+
+/* 🖼️ Entry images (right side) */
 .entry-images {
   display: flex;
   flex-wrap: wrap;
-  margin-left: 15px;
+  margin-left: 20px;
+  justify-content: flex-end;
+  gap: 5px;
 }
 
 .entry-images img {
-  width: 80px;
-  height: 80px;
+  width: 70px;
+  height: 70px;
   object-fit: cover;
-  margin: 3px;
-  border-radius: 5px;
-  border: 1px solid #ccc;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  transition: transform 0.2s ease;
 }
 
-.emoji-selector span {
-  font-size: 1.5rem;
+.entry-images img:hover {
+  transform: scale(1.1);
+}
+
+/* 📱 Responsive tweaks */
+@media (max-width: 600px) {
+  .diary-entry {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .entry-images {
+    margin: 10px 0 0;
+    justify-content: center;
+  }
+
+  .entry-images img {
+    width: 80px;
+    height: 80px;
+  }
+}
+::file-selector-button {
+  background-color: #5b8def;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  font-size: 1rem;
+  border-radius: 8px;
   cursor: pointer;
-  margin: 5px;
+  transition: background 0.3s;
 }
-
-.selected {
-  border: 2px solid #333;
-  border-radius: 5px;
-  padding: 2px;
-}
-input,textarea {
-    padding: 8px;
-    border-radius: 6px;
-    border: none;
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: #e7e7e7;
-}
-button {
-    padding: 8px;
-    border-radius: 6px;
-    border: none;
-    background-color: dodgerblue;
-    color: white
+::file-selector-button:hover {
+  background-color: #467ce0;
 }
