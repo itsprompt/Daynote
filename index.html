@@ -8,14 +8,31 @@
 </head>
 <body>
 
-  <h1>Emoji Diary</h1>
+  <h1>📝 Emoji Diary</h1>
 
   <div class="diary-form">
     <label for="title">Entry Title:</label>
     <input type="text" id="title" placeholder="Your title here" /><br><br>
 
     <label for="content">Diary Content:</label>
-    <textarea id="content" placeholder="Write your diary here..." rows="5" cols="50"></textarea><br><br>
+
+    <!-- 🎨 Formatting Toolbar -->
+    <div class="toolbar">
+      <button onclick="formatText('bold')"><b>B</b></button>
+      <button onclick="formatText('italic')"><i>I</i></button>
+      <button onclick="formatText('underline')"><u>U</u></button>
+      <button onclick="formatText('insertOrderedList')">1.</button>
+      <button onclick="formatText('insertUnorderedList')">•</button>
+      <select onchange="setHeading(this)">
+        <option value="">Heading Level</option>
+        <option value="h1">Heading Level 1</option>
+        <option value="h2">Heading Level 2</option>
+        <option value="h3">Heading Level 3</option>
+      </select>
+    </div>
+
+    <!-- 🧾 Content area (rich text!) -->
+    <div id="content" contenteditable="true" class="editable" placeholder="Write your diary here..."></div><br><br>
 
     <label for="images">Add Images:</label>
     <input type="file" id="images" multiple accept="image/*"><br><br>

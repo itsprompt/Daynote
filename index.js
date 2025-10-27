@@ -8,14 +8,25 @@ function toggleEmoji(el) {
   el.classList.toggle('selected');
 }
 
+// 🪄 Text Formatting
+function formatText(command) {
+  document.execCommand(command, false, null);
+}
+
+function setHeading(select) {
+  const level = select.value;
+  if (level) document.execCommand('formatBlock', false, level);
+  select.value = ''; // reset dropdown
+}
+
 function addEntry() {
   const title = document.getElementById('title').value;
-  const content = document.getElementById('content').value;
+  const content = document.getElementById('content').innerHTML; // HTML content
   const selectedEmojis = Array.from(document.querySelectorAll('.emoji-selector .selected'))
                               .map(e => e.textContent);
   const imageFiles = document.getElementById('images').files;
 
-  if (!title || !content) {
+  if (!title || !content.trim()) {
     alert('Please fill in title and content!');
     return;
   }
@@ -43,9 +54,8 @@ function addEntry() {
 
     displayEntry(entry, true);
 
-    // Clear form
     document.getElementById('title').value = '';
-    document.getElementById('content').value = '';
+    document.getElementById('content').innerHTML = '';
     document.getElementById('images').value = '';
     document.querySelectorAll('.emoji-selector .selected').forEach(e => e.classList.remove('selected'));
   });
@@ -55,18 +65,16 @@ function displayEntry(entry, prepend = false) {
   const entryDiv = document.createElement('div');
   entryDiv.className = 'diary-entry';
 
-  // Entry text
   const contentDiv = document.createElement('div');
   contentDiv.className = 'entry-content';
   contentDiv.innerHTML = `
     <strong>${entry.title}</strong> 
     <em style="font-size:0.9rem;color:#666">(${entry.date})</em><br>
-    ${entry.content}<br>
+    <div>${entry.content}</div><br>
     <em>${entry.emojis.join(' ')}</em><br><br>
-    <button onclick="snapshotEntry(this)">Entry Snapshot</button>
+    <button onclick="snapshotEntry(this)">📸 Entry Snapshot</button>
   `;
 
-  // Entry images
   const imagesDiv = document.createElement('div');
   imagesDiv.className = 'entry-images';
   entry.images.forEach(src => {
@@ -83,7 +91,6 @@ function displayEntry(entry, prepend = false) {
   else container.appendChild(entryDiv);
 }
 
-// Clear all entries
 function clearEntries() {
   if (confirm('Are you sure you want to clear all diary entries?')) {
     localStorage.removeItem('diaryEntries');
@@ -91,7 +98,6 @@ function clearEntries() {
   }
 }
 
-// Snapshot single entry as image
 function snapshotEntry(btn) {
   const entryDiv = btn.closest('.diary-entry');
   html2canvas(entryDiv).then(canvas => {

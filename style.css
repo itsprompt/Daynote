@@ -1,64 +1,97 @@
 /* 🌤️ Base styling */
 body {
   font-family: "Poppins", Arial, sans-serif;
-  background: #f3f4f6;
+  background: linear-gradient(135deg, #e9efff, #fef9ff);
   margin: 0;
-  padding: 20px;
+  padding: 25px;
   color: #333;
 }
 
-/* 🧭 Centered heading */
+/* 🧭 Heading styles */
 h1 {
   text-align: center;
   color: #2c3e50;
   margin-bottom: 20px;
+  font-size: 2.5rem;
+  text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+  text-align: center;
+  color: #2c3e50;
+  margin-top: 40px;
+  font-size: 1.8rem;
 }
 
 /* ✏️ Form area */
 .diary-form {
   background: #ffffff;
-  padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-  max-width: 700px;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  max-width: 750px;
   margin: 0 auto 25px;
-  transition: all 0.2s ease;
+  transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .diary-form:hover {
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  transform: scale(1.01);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
 }
 
-.diary-form input[type="text"],
-.diary-form textarea {
-  width: 100%;
-  font-family: inherit;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  padding: 10px;
-  font-size: 1rem;
-  outline: none;
-  transition: border 0.2s;
+/* 🧰 Toolbar styling */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
 }
 
-.diary-form input[type="text"]:focus,
-.diary-form textarea:focus {
-  border-color: #5b8def;
-}
-
-.diary-form button {
-  background-color: #5b8def;
-  color: white;
-  border: none;
-  padding: 10px 16px;
-  font-size: 1rem;
-  border-radius: 8px;
+.toolbar button,
+.toolbar select {
+  background: #eef2ff;
+  border: 1px solid #d3d9ff;
+  padding: 6px 12px;
+  border-radius: 6px;
   cursor: pointer;
-  transition: background 0.3s;
+  font-size: 1rem;
+  color: #2c3e50;
+  transition: all 0.25s;
 }
 
-.diary-form button:hover {
-  background-color: #467ce0;
+.toolbar button:hover,
+.toolbar select:hover {
+  background: #5b8def;
+  color: white;
+  box-shadow: 0 2px 8px rgba(91, 141, 239, 0.4);
+}
+
+.toolbar select {
+  font-weight: 600;
+}
+
+/* 🖊️ Editable text box */
+.editable {
+  border: 2px solid #d3d9ff;
+  border-radius: 10px;
+  min-height: 140px;
+  padding: 12px;
+  background: #fff;
+  outline: none;
+  font-size: 1rem;
+  line-height: 1.6;
+  transition: border-color 0.2s, box-shadow 0.3s;
+}
+
+.editable:focus {
+  border-color: #5b8def;
+  box-shadow: 0 0 8px rgba(91, 141, 239, 0.3);
+}
+
+.editable:empty:before {
+  content: attr(placeholder);
+  color: #999;
+  font-style: italic;
 }
 
 /* 😄 Emoji Selector */
@@ -70,118 +103,167 @@ h1 {
 }
 
 .emoji-selector span {
-  font-size: 1.6rem;
+  font-size: 1.8rem;
   cursor: pointer;
-  margin: 5px;
+  margin: 6px;
+  padding: 6px 8px;
+  border-radius: 10px;
   transition: transform 0.2s, background 0.2s;
-  padding: 4px 6px;
-  border-radius: 8px;
 }
 
 .emoji-selector span:hover {
-  transition: background 500ms;
-  background: #f0f0f0;
+  background: #eef2ff;
+  transform: scale(1.2);
 }
 
 .selected {
   background: #5b8def;
   color: white;
-  transform: scale(1.1);
+  transform: scale(1.3);
+  box-shadow: 0 2px 6px rgba(91, 141, 239, 0.3);
 }
 
-/* 🗓️ Entries list */
-h2 {
-  text-align: center;
-  color: #2c3e50;
-  margin-top: 40px;
+/* 🖱️ Buttons */
+.diary-form button {
+  background-color: #5b8def;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  font-size: 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin: 5px;
 }
 
+.diary-form button:hover {
+  background-color: #4a76da;
+  box-shadow: 0 3px 10px rgba(91, 141, 239, 0.4);
+  transform: translateY(-1px);
+}
+
+.diary-form .danger {
+  background: #ff6b6b;
+}
+
+.diary-form .danger:hover {
+  background: #ff4a4a;
+}
+
+/* 📁 File selector */
+::file-selector-button {
+  background-color: #5b8def;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+::file-selector-button:hover {
+  background-color: #4a76da;
+}
+
+/* 📖 Diary entry layout */
 #entries {
   max-width: 750px;
   margin: 0 auto;
 }
 
-/* 📖 Diary entry layout */
 .diary-entry {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
   background: #ffffff;
-  padding: 16px 20px;
-  margin: 12px 0;
-  border-radius: 12px;
-  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.06);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 20px;
+  margin: 14px 0;
+  border-radius: 14px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .diary-entry:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
-}
-
-/* ✍️ Entry text */
-.entry-content {
-  flex: 1;
+  transform: translateY(-4px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
 }
 
 .entry-content strong {
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   color: #2c3e50;
 }
 
 .entry-content em {
-  color: #777;
+  color: #666;
 }
 
-/* 🖼️ Entry images (right side) */
+.entry-content button {
+  background-color: #5b8def;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.entry-content button:hover {
+  background-color: #4a76da;
+}
+
+/* 🖼️ Entry images */
 .entry-images {
   display: flex;
   flex-wrap: wrap;
-  margin-left: 20px;
-  justify-content: flex-end;
-  gap: 5px;
+  margin-top: 10px;
+  gap: 6px;
+  justify-content: flex-start;
 }
 
 .entry-images img {
-  width: 70px;
-  height: 70px;
+  width: 80px;
+  height: 80px;
   object-fit: cover;
-  border-radius: 8px;
-  border: 1px solid #ddd;
-  transition: transform 0.2s ease;
+  border-radius: 10px;
+  border: 2px solid #f0f0f0;
+  transition: transform 0.2s;
 }
 
 .entry-images img:hover {
-  transform: scale(1.1);
+  transform: scale(1.15);
+  border-color: #5b8def;
 }
 
-/* 📱 Responsive tweaks */
+/* 💻 Responsive tweaks */
 @media (max-width: 600px) {
-  .diary-entry {
-    flex-direction: column;
-    align-items: center;
+  .diary-form {
+    padding: 15px;
   }
 
-  .entry-images {
-    margin: 10px 0 0;
+  .toolbar {
     justify-content: center;
   }
 
   .entry-images img {
-    width: 80px;
-    height: 80px;
+    width: 70px;
+    height: 70px;
   }
 }
-::file-selector-button {
-  background-color: #5b8def;
-  color: white;
-  border: none;
-  padding: 10px 16px;
+#title {
+  border: 2px solid #d3d9ff;
+  border-radius: 10px;
+  min-height: 10px;
+  padding: 12px;
+  background: #fff;
+  outline: none;
   font-size: 1rem;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background 0.3s;
+  transition: border-color 0.2s, box-shadow 0.3s;
 }
-::file-selector-button:hover {
-  background-color: #467ce0;
+
+#title:focus {
+  border-color: #5b8def;
+  box-shadow: 0 0 8px rgba(91, 141, 239, 0.3);
+}
+
+#title:empty:before {
+  content: attr(placeholder);
+  color: #999;
+  font-style: italic;
 }
